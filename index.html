@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنية الكمبيوتر | Computer Configuration — منصة محترف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a2540;--bg2:#0e4d64;--ink:#12313f;--card:#fff;--soft:#eef7fb;--teal:#12a594;--sun:#ffc933;--coral:#ff6b57;--blue:#2f6fed;--ok:#1fa85a;--no:#e5484d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;font-size:21px;line-height:1.8;color:var(--ink);background:linear-gradient(135deg,var(--bg),var(--bg2),#102a6b,var(--bg));background-size:300% 300%;animation:bgm 18s ease infinite;min-height:100vh}
+@keyframes bgm{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl span{position:absolute;bottom:-60px;font-size:34px;opacity:.18;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body,.fl span{animation:none}}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:16px 14px 60px}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}
+.logo i{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,var(--sun),var(--coral));display:grid;place-items:center;font:900 38px Cairo;color:#0a2540;font-style:normal;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.logo b{font-size:34px;color:#fff;line-height:1}.logo small{display:block;font-size:18px;color:var(--sun);letter-spacing:3px}
+.hero{background:var(--card);border-radius:28px;padding:22px;text-align:center;border:5px solid var(--sun);margin-bottom:18px}
+.hero h1{margin:0;font-size:36px;font-weight:900;color:var(--blue)}.hero h2{margin:0;font-size:28px;color:var(--teal);direction:ltr}
+.hero p{margin:6px 0}
+#nm{width:100%;max-width:440px;font:700 24px Cairo;text-align:center;padding:10px;border:4px solid var(--teal);border-radius:16px;outline:none}
+#nm.bad{border-color:var(--no);animation:shk .4s}
+.card{background:var(--card);border-radius:26px;margin:18px 0;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.card>h3{margin:0;padding:14px 20px;font-size:28px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--blue),var(--teal));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card>h3 span{direction:ltr}
+.bd{padding:6px 20px 20px}
+.ar{border-inline-start:8px solid var(--coral);padding:2px 16px;margin:12px 0;background:#fff6f4;border-radius:14px}
+.en{border-inline-start:8px solid var(--blue);padding:2px 16px;margin:12px 0;background:var(--soft);border-radius:14px;direction:ltr;text-align:left;border-inline-start:0;border-left:8px solid var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:19px;margin:8px 0}
+th{background:var(--teal);color:#fff;padding:8px}td{border:2px solid #cfe3ea;padding:8px;text-align:center;vertical-align:middle}
+td small{display:block;direction:ltr;color:#35607a;font-size:17px}
+.dg{width:100%;max-width:520px;display:block;margin:10px auto;background:#f7fcff;border-radius:16px;border:3px dashed #9cc9d8}
+.dg text{font:700 13px Cairo,sans-serif;fill:#12313f;text-anchor:middle}
+.chips{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin:8px 0}.chips span{background:#fff3c4;border-radius:999px;padding:2px 14px;font-size:17px}
+.btn{display:block;width:100%;font:900 24px Cairo;border:0;border-radius:18px;padding:14px;margin:12px 0 0;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--coral),#ff9f43);box-shadow:0 6px 0 #c24a3a;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c24a3a}
+.btn.b2{background:linear-gradient(90deg,var(--blue),#6a8cff);box-shadow:0 6px 0 #1f4cb3}.btn.b3{background:linear-gradient(90deg,var(--ok),#5cd68a);box-shadow:0 6px 0 #13763f}.btn.b4{background:linear-gradient(90deg,#7b4dff,#b07cff);box-shadow:0 6px 0 #5530c4}
+.btn small{display:block;font-size:18px;font-weight:700;direction:ltr}
+.ov{position:fixed;inset:0;z-index:50;background:linear-gradient(135deg,var(--bg),var(--bg2));overflow:auto;padding:12px}
+.ov[hidden]{display:none}
+.top{max-width:900px;margin:0 auto 10px;color:#fff;display:flex;align-items:center;gap:10px}
+.top b{flex:1;font-size:21px}.x{font:900 26px Cairo;background:var(--coral);color:#fff;border:0;border-radius:12px;padding:2px 14px;cursor:pointer}
+.bar{max-width:900px;margin:0 auto 12px;height:16px;background:#ffffff33;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--ok));transition:width .4s}
+.qc{max-width:900px;margin:0 auto;background:#fff;border-radius:26px;padding:20px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.qc.shake{animation:shk .45s}.qc.flashg{animation:fg .7s}
+@keyframes shk{20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}
+@keyframes fg{0%{box-shadow:0 0 0 0 #1fa85a}50%{box-shadow:0 0 0 24px #1fa85a55}100%{box-shadow:0 0 0 0 #1fa85a00}}
+.qa{font-size:28px;font-weight:900;color:var(--ink);line-height:1.7}.qe{font-size:25px;font-weight:700;color:var(--blue);margin:4px 0 12px;text-align:left}
+.hint{background:var(--sun);border-radius:10px;padding:2px 12px;font-size:18px;margin-bottom:8px;text-align:center}
+.opts{display:grid;gap:10px}
+.opt{font:700 22px Cairo;text-align:start;border:4px solid #cfe3ea;background:#f7fcff;border-radius:16px;padding:8px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:12px;transition:.15s}
+.opt:hover{border-color:var(--blue)}.opt .lt{grid-row:span 2;align-self:center;background:var(--blue);color:#fff;border-radius:10px;padding:2px 10px;font-size:19px;direction:ltr}
+.opt .oe{color:#35607a;font-size:20px;text-align:left}
+.opt.sel{border-color:var(--sun);background:#fff8dc}.opt.ok{background:#d6f7e3;border-color:var(--ok)}.opt.ok .lt{background:var(--ok)}.opt.no{background:#ffdede;border-color:var(--no)}.opt.no .lt{background:var(--no)}
+#fb{font-size:26px;font-weight:900;text-align:center;margin-top:12px;min-height:10px}
+#fb.g{color:var(--ok)}#fb.r{color:var(--no)}.big{font-size:60px;display:block}
+.go{font:900 24px Cairo;width:100%;margin-top:12px;border:0;border-radius:16px;padding:12px;background:var(--teal);color:#fff;cursor:pointer}
+.res{text-align:center}.res .sc{font-size:56px;font-weight:900;color:var(--blue)}
+.cf{position:fixed;top:-40px;font-size:30px;z-index:99;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+.fc{background:#fff8dc;border:4px solid var(--sun);border-radius:18px;padding:10px 16px;margin:12px 0}
+.fc button{font:700 20px Cairo;border:0;background:var(--blue);color:#fff;border-radius:10px;padding:2px 14px;cursor:pointer}
+.fc .ans{display:none;margin-top:8px;font-weight:900;color:var(--ok)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}.fg{background:#f7fcff;border:3px solid #cfe3ea;border-radius:16px;text-align:center;padding:8px 6px}.fg svg{width:100%;max-width:140px;height:96px}.fg b{display:block;line-height:1.4}.fg small{display:block;direction:ltr;color:#35607a;font-size:16px;font-weight:700}
+@media(max-width:600px){body{font-size:19px}.hero h1{font-size:28px}.qa{font-size:24px}.qe{font-size:21px}.opt{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="fl" id="fl"></div>
+<main>
+<div class="logo"><i>م</i><b>منصة محترف<small>MOHTARF</small></b></div>
+<div class="hero">
+<h1>الوحدة السابعة – الدرس الأول: بنية الكمبيوتر</h1>
+<h2>Chapter 7 – Lesson 1: Computer Configuration</h2>
+<p>الصف الأول الثانوي • Grade 1 Secondary — Programming &amp; AI</p>
+<p>✍️ اكتب اسمك أولاً • Write your name first:</p>
+<input id="nm" placeholder="الاسم • Name" autocomplete="off">
+</div>
+<div id="lesson"></div>
+<div class="card"><h3>🏁 التدريب والاختبار <span>Practice &amp; Exam</span></h3><div class="bd">
+<button class="btn b2" onclick="run(ALL.filter(q=>q.s=='a'),'كل أسئلة الملف العربي • All Arabic-file questions')">📚 كل أسئلة الملف العربي (مترجمة للإنجليزية)<small>All questions of the Arabic file (translated into English)</small></button>
+<button class="btn b2" onclick="run(ALL.filter(q=>q.s=='e'),'كل أسئلة الملف الإنجليزي • All English-file questions')">📚 كل أسئلة الملف الإنجليزي (مترجمة للعربية)<small>All questions of the English file (translated into Arabic)</small></button>
+<button class="btn b4" onclick="terms()">📖 اذكر المصطلح العلمي (٩ أسئلة)<small>Name the scientific term (9 questions)</small></button>
+<button class="btn b3" onclick="exam()">📝 الاختبار الشامل (كل أسئلة الملفين) وإرسال النتيجة للواتساب<small>Final Exam — all questions of both files — result sent to WhatsApp</small></button>
+</div></div>
+</main>
+
+<div class="ov" id="qz" hidden><div class="top"><button class="x" onclick="closeQ()">✕</button><b id="qt"></b><span id="pc"></span></div><div class="bar"><i id="pb"></i></div><div id="qb"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const L='أبتثجحخدذ'.split(''),Lt='abcdefghi'.split('');
+/* floating background */
+$('fl').innerHTML=Array.from({length:16},(_,i)=>`<span style="left:${i*6.5}%;animation-duration:${14+i%6*3}s;animation-delay:${-i*2}s">${['💻','🖱️','⌨️','🖥️','💾','🔌','🖨️','📡'][i%8]}</span>`).join('');
+
+/* diagram */
+const bx=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="30" rx="8" fill="${c}" stroke="#12313f" stroke-width="1.5"/><text x="${x+w/2}" y="${y+20}">${t}</text>`;
+const ln=(d,dash)=>`<path d="${d}" fill="none" stroke="#12313f" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''} marker-end="url(#ar)"/>`;
+const dg=l=>`<svg viewBox="0 0 420 262" class="dg"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#12313f"/></marker></defs>
+<rect x="115" y="4" width="190" height="102" rx="12" fill="none" stroke="#12313f" stroke-width="2"/><text x="210" y="20">CPU</text>
+${bx(130,30,160,l.cu,'#b9f0c7')}${bx(130,70,160,l.alu,'#b9f0c7')}${bx(150,130,120,l.mm,'#f3c9f5')}${bx(8,130,104,l.in,'#ffe6a8')}${bx(308,130,104,l.out,'#ffe6a8')}${bx(150,206,120,l.sec,'#f3c9f5')}
+${ln('M210,60V70')}${ln('M210,130V100',1)}${ln('M210,100V130',1)}${ln('M112,145H150',1)}${ln('M270,145H308',1)}${ln('M210,162V206',1)}${ln('M210,206V162',1)}${ln('M130,45H60V130')}${ln('M290,45H360V130')}
+</svg>`;
+
+/* question builders */
+const O=x=>x.map(o=>typeof o=='string'?[o,o]:o);
+const mk=(s,a,e,o,c,p,mu,h)=>({s,a,e,o:O(o),c,p,mu,h});
+const ALL=[];
+const A=(...r)=>ALL.push(mk('a',...r)),E=(...r)=>ALL.push(mk('e',...r));
+const TF=[['صح ✓','True ✓'],['خطأ ✗','False ✗']];
+
+/* Arabic file: Winner training Q1 */
+const W=[
+['معيار الاتصال الذي ينقل الصوت والفيديو عبر كابل واحد هو:','The connection standard that transmits audio and video over a single cable is:',['USB','HDMI','Ethernet','VGA'],1,[6]],
+['تعرف وحدة التحكم ووحدة الحساب معًا باسم:','The control unit and the arithmetic logic unit together are known as:',[['وحدة الإدخال','Input unit'],['وحدة الذاكرة','Memory unit'],['وحدة المعالجة المركزية (CPU)','Central Processing Unit (CPU)'],['وحدة التخزين','Storage unit']],2,[2]],
+['المعيار المستخدم لتوصيل أجهزة الكمبيوتر داخل الشبكات المحلية (LAN) هو:','The standard used to connect computers inside local area networks (LAN) is:',['HDMI',['Bluetooth','Bluetooth'],'Ethernet','USB'],2,[5,6]],
+['تخزن البرامج والبيانات مؤقتًا داخل:','Programs and data are stored temporarily inside:',[['الذاكرة الرئيسية','Main memory'],['الذاكرة الثانوية','Secondary memory'],['وحدة الحساب','Arithmetic unit'],['وحدة الإدخال','Input unit']],0,[3]],
+['العلاقة بين المكونات الخمسة للكمبيوتر تعتمد على:','The relationship between the five components of the computer depends on:',[['تدفق البيانات وتدفق التحكم بين الوحدات','The flow of data and the flow of control between the units'],['سرعة القرص الصلب فقط','Hard disk speed only'],['حجم الشاشة ودقة العرض','Screen size and display resolution'],['نوع نظام التشغيل المستخدم','The type of operating system used']],0,[4]],
+['من أمثلة وحدات الإدخال:','Examples of input units are:',[['الشاشة والطابعة','Screen and Printer'],['لوحة المفاتيح والماسح الضوئي','Keyboard and Scanner'],['القرص الصلب و SSD','Hard Drive and SSD'],['السماعات والماوس اللاسلكي','Speakers and Wireless Mouse']],1,[1]],
+['من أمثلة وحدات الإدخال:','Examples of input units are:',[['الشاشة والطابعة','Screen and Printer'],['لوحة المفاتيح والماسح الضوئي','Keyboard and Scanner'],['القرص الصلب و SSD','Hard Drive and SSD'],['السماعات والماوس اللاسلكي','Speakers and Wireless Mouse']],1,[1]],
+['USB تُستخدم عادة لتوصيل:','USB is usually used to connect:',[['أجهزة الشبكة فقط','Network devices only'],['الأجهزة الطرفية مثل الطابعات ولوحات المفاتيح','Peripheral devices such as printers and keyboards'],['وحدات التخزين الداخلية','Internal storage units'],['أنظمة الصوت فقط','Sound systems only']],1,[5,6]],
+['الذاكرة الثانوية تُستخدم من أجل:','Secondary memory is used for:',[['تخزين البيانات مؤقتًا','Storing data temporarily'],['تنفيذ التعليمات بسرعة','Executing instructions quickly'],['التخزين طويل الأمد للبيانات والبرامج','Long-term storage of data and programs'],['التحكم في تدفق البيانات','Controlling the flow of data']],2,[3]],
+['وظيفة وحدة التحكم هي:','The function of the control unit is:',[['تنفيذ التعليمات وإصدار الأوامر لباقي الوحدات','Executing instructions and issuing commands to the other units'],['تخزين البيانات مؤقتًا','Storing data temporarily'],['معالجة البيانات فقط','Processing data only'],['إخراج المعلومات النهائية','Outputting the final information']],0,[2,3]],
+['ما المقصود بـ«الواجهة (Interface)»؟','What is meant by an “Interface”?',[['برنامج يقوم بإدارة الأجهزة','A program that manages devices'],['مكوّن يتوسط في تبادل المعلومات بين الكمبيوتر والأجهزة الطرفية','A component that mediates the exchange of information between the computer and peripheral devices'],['وحدة تخزين داخلية','An internal storage unit'],['نظام تشغيل الأجهزة الطرفية','An operating system for peripheral devices']],1,[5]],
+['يتكون الكمبيوتر من خمسة مكونات رئيسية هي:','A computer consists of five major components, which are:',[['وحدة التحكم، وحدة الحساب، وحدة الذاكرة، وحدة الإدخال، وحدة الإخراج','Control unit, arithmetic unit, memory unit, input unit, output unit'],['الشاشة، الماوس، الطابعة، الكيبورد، وحدة التخزين','Screen, mouse, printer, keyboard, storage unit'],['المعالج، اللوحة الأم، البطارية، القرص الصلب، الشاشة','Processor, motherboard, battery, hard disk, screen'],['وحدة الإدخال، وحدة الإخراج، وحدة الشبكة، وحدة التبريد، وحدة الحساب','Input unit, output unit, network unit, cooling unit, arithmetic unit']],0,[2]]
+];
+W.forEach(q=>A(...q));
+
+/* Arabic file: True/False 20 */
+[['وحدة التحكم تنفذ التعليمات وتصدر الأوامر لجميع وظائف الكمبيوتر.','The control unit executes instructions and issues commands for all computer functions.',1,[3]],
+['وحدة الحساب والمنطق تخزن البيانات على المدى الطويل.','The arithmetic logic unit stores data in the long term.',0,[3]],
+['RAM تخزن البيانات والبرامج مؤقتًا أثناء تشغيل الكمبيوتر.','RAM temporarily stores data and programs while the computer is running.',1,[3]],
+['التخزين الثانوي يشمل القرص الصلب وSSD وUSB.','Secondary storage includes the hard disk, SSD and USB.',1,[3]],
+['جهاز الإدخال يقوم بإخراج المعلومات خارج الكمبيوتر.','An input device outputs information outside the computer.',0,[1]],
+['جهاز الإخراج يشمل الشاشة والطابعة.','Output devices include the screen and the printer.',1,[1]],
+['لوحة المفاتيح والفأرة من أمثلة أجهزة الإدخال.','The keyboard and the mouse are examples of input devices.',1,[1]],
+['الطابعة والفأرة من أمثلة أجهزة الإخراج.','The printer and the mouse are examples of output devices.',0,[1]],
+['المعالج (Processor) يشمل وحدة التحكم ووحدة الحساب والمنطق معًا.','The processor includes the control unit and the arithmetic logic unit together.',1,[2]],
+['الأجهزة الطرفية لا يمكن توصيلها بالكمبيوتر.','Peripheral devices cannot be connected to the computer.',0,[1]],
+['USB يُستخدم لتوصيل الأجهزة مثل الطابعات والفأرة.','USB is used to connect devices such as printers and mice.',1,[5,6]],
+['HDMI يسمح بنقل الفيديو فقط وليس الصوت.','HDMI transmits video only, not audio.',0,[5,6]],
+['Ethernet يُستخدم للاتصال بالشبكات المحلية السلكية.','Ethernet is used to connect to wired local area networks.',1,[5,6]],
+['وحدة التخزين الثانوية تخزن البيانات مؤقتًا فقط.','The secondary storage unit stores data temporarily only.',0,[3]],
+['وحدة الذاكرة الرئيسية تُعرف باسم RAM.','The main memory unit is known as RAM.',1,[2,3]],
+['جهاز الإدخال لا يشمل الماسح الضوئي.','An input device does not include the scanner.',0,[1]],
+['واجهة HDMI متوافقة مع أجهزة التلفزيون الرقمية.','The HDMI interface is compatible with digital TVs.',1,[6]],
+['واجهة Ethernet متوافقة مع المحاور وأجهزة التوجيه.','The Ethernet interface is compatible with hubs and routers.',1,[6]],
+['المعالج لا يشمل وحدة الحساب والمنطق.','The processor does not include the arithmetic logic unit.',0,[2]],
+['واجهة USB هي الأكثر استخدامًا لتوصيل الأجهزة الطرفية بالكمبيوتر.','The USB interface is the most widely used to connect peripheral devices to the computer.',1,[5,6]]
+].forEach(([a,e,t,p])=>A(a,e,TF,t?0:1,p));
+
+/* Arabic file: fill in */
+const FB=['HDMI','USB','Ethernet',['الطابعة','Printer'],['لوحة المفاتيح','Keyboard']];
+[['الواجهة الأكثر استخدامًا لتوصيل الأجهزة الطرفية بالكمبيوتر هي ............','The interface most widely used to connect peripheral devices to the computer is ............',1,[6]],
+['واجهة تسمح بنقل الفيديو والصوت والبيانات عبر كابل واحد هي ............','An interface that allows video, audio and data to be transmitted over one cable is ............',0,[6]],
+['واجهة تُستخدم في الشبكات المحلية السلكية هي ............','An interface used in wired local area networks is ............',2,[6]],
+['أحد أمثلة أجهزة الإدخال هو ............','One example of input devices is ............',4,[1]],
+['أحد أمثلة أجهزة الإخراج هو ............','One example of output devices is ............',3,[1]]
+].forEach(([a,e,c,p])=>A(a,e,FB,c,p));
+
+/* Arabic book: challenge + try yourself + exercise */
+const IO=[['جهاز الإدخال','Input device'],['جهاز الإخراج','Output device'],['وحدة التحكم','Control unit'],['وحدة الحساب والمنطق','Arithmetic logic unit'],['جهاز الذاكرة الرئيسية','Main memory'],['الذاكرة الثانوية','Secondary memory']];
+const N={cu:'①',alu:'②',in:'③',mm:'④'};
+[[1,2],[2,3],[3,0],[4,4],[5,1],[6,5]].forEach(([n,c])=>A(`يمثل الرسم البياني العلاقة بين مكونات الكمبيوتر. اختر اسم الجهاز المناسب للفراغ رقم ${n}.`,`The diagram shows the relationship between computer components. Choose the device name that fits blank number ${n}.`,IO,c,[4],0,dg({...N,out:'⑤',sec:'⑥'})));
+const OU=['الذاكرة|Memory','الشاشة|Screen','SSD','الفأرة|Mouse','لوحة المفاتيح|Keyboard','الطابعة|Printer','القرص الصلب|Hard disk','ذاكرة USB|USB memory'].map(x=>x.split('|'));
+A('اختر جميع الخيارات من (أ) إلى (د) التي هي أجهزة إخراج.','Choose all the options from (a) to (h) that are output devices.',OU,[1,5],[1],1);
+[[1,2],[2,3],[3,0],[4,4],[5,5],[6,1]].forEach(([n,c])=>A(`يمثل الرسم البياني العلاقة بين مكونات الكمبيوتر. اختر اسم الجهاز المناسب للفراغ رقم ${n}.`,`The diagram shows the relationship between computer components. Choose the device name that fits blank number ${n}.`,IO,c,[4],0,dg({...N,out:'⑥',sec:'⑤'})));
+const TO=['الذاكرة|Memory','شاشة|Screen','SSD','الماوس|Mouse','لوحة المفاتيح|Keyboard','الطابعة|Printer','القرص الصلب|Hard disk','ذاكرة USB|USB memory','وحدة المعالجة المركزية|CPU'].map(x=>x.split('|'));
+[['الوحدة الحسابية، وحدة التحكم','Arithmetic unit, control unit',[8],[2]],['جهاز الذاكرة الرئيسي','Main memory device',[0],[2]],['الذاكرة الثانوية','Secondary memory',[2,6,7],[3]],['جهاز الإدخال','Input device',[3,4],[1]],['جهاز الإخراج','Output device',[1,5],[1]]].forEach(([a,e,c,p])=>A(`اختر جميع مكونات الكمبيوتر أو الأجهزة الطرفية المقابلة لـ: ${a}`,`Choose all the computer components or peripheral devices that correspond to: ${e}`,TO,c,p,1));
+A('اختر الشرح الأنسب لوحدة التحكم، وهو أحد المكونات الخمسة الرئيسية لجهاز كمبيوتر.','Choose the best description of the control unit, one of the five major components of a computer.',[['إنه جهاز يقوم بإجراء العمليات الحسابية.','It is a device that performs calculations.'],['هو جهاز ينفذ تعليمات الكمبيوتر ويصدر أوامر لكل وظيفة.','It is a device that executes computer instructions and issues commands to each function.'],['هو جهاز لتخزين البرامج والبيانات مؤقتًا.','It is a device for temporarily storing programs and data.'],['هو جهاز لإدخال المعلومات من مصادر خارجية.','It is a device for inputting information from external sources.']],1,[3]);
+const EO=[['جهاز الإدخال','Input device'],['جهاز الإخراج','Output device'],['وحدة التحكم، وحدة الحساب','Control unit, arithmetic unit'],['جهاز الذاكرة الرئيسي','Main memory device'],['الذاكرة الثانوية','Secondary memory']];
+[['الشاشة','Screen',1],['محرك الأقراص الثابتة','Hard disk drive',4],['لوحة المفاتيح','Keyboard',0],['وحدة المعالجة المركزية','Central processing unit',2],['الذاكرة الرئيسية','Main memory',3]].forEach(([a,e,c])=>A(`اختر اسم الجهاز الذي يتوافق مع: ${a}`,`Choose the name of the device that corresponds to: ${e}`,EO,c,[2]));
+A('اختر جميع الأجهزة الطرفية من الخيارات من (أ) إلى (ح).','Choose all the peripheral devices from the options (a) to (f).',[['شاشة','Screen'],'SSD',['ذاكرة','Memory'],['وحدة المعالجة المركزية','Central processing unit'],['لوحة المفاتيح','Keyboard'],['ذاكرة USB','USB memory']],[0,1,4,5],[1],1);
+A('اختر عبارة واحدة صحيحة فيما يتعلق بالواجهات.','Choose one correct statement about interfaces.',[['الأجهزة التي ليست الكمبيوتر نفسه ولكن يتم استخدامها عن طريق الاتصال بجهاز كمبيوتر.','Devices that are not the computer itself but are used by connecting to a computer.'],['الأجهزة مثل الكمبيوتر نفسه والأجهزة الطرفية.','Devices such as the computer itself and peripheral devices.'],['أجهزة لتخزين البرامج والبيانات مؤقتًا.','Devices for temporarily storing programs and data.'],['مكون يتوسط تبادل المعلومات لتوصيل الكمبيوتر الرئيسي والأجهزة الطرفية.','A component that mediates the exchange of information to connect the main computer and peripheral devices.']],3,[5]);
+const IF=['Ethernet','HDMI','SSD','USB'];
+[['لوحة المفاتيح','Keyboard',3],['جهاز التوجيه','Router',0],['معدات الصوت','Audio equipment',1]].forEach(([a,e,c])=>A(`اختر الواجهة المقابلة لـ: ${a}`,`Choose the interface that corresponds to: ${e}`,IF,c,[6]));
+const I3=['HDMI','USB','Ethernet'];
+[['واجهة تربط الأجهزة لإخراج الفيديو والصوت من خلال كابل واحد.','An interface that connects devices to output video and sound through a single cable.',0],['الواجهة الأكثر استخدامًا للأجهزة الطرفية للكمبيوتر.','The interface most widely used for a computer’s peripheral devices.',1],['معيار الاتصال المستخدم لشبكات LAN السلكية في المنازل والمكاتب وما إلى ذلك.','The connection standard used for wired LAN networks in homes, offices, etc.',2]].forEach(([a,e,c])=>A(`ما الواجهة الموصوفة؟ ${a}`,`Which interface is described? ${e}`,I3,c,[6]));
+
+/* English file Q1-15 */
+const EQ=[
+['تُعرف وحدة التحكم ووحدة الحساب معًا باسم ............','The Control Unit and the Arithmetic Unit are known together as ............',[['وحدة الإدخال','Input Unit'],['وحدة الذاكرة','Memory Unit'],['وحدة المعالجة المركزية (CPU)','Central Processing Unit (CPU)'],['وحدة التخزين','Storage Unit']],2,[2]],
+['............ تخزن البرامج والبيانات مؤقتًا.','............ stores programs and data temporarily.',[['الذاكرة الثانوية','Secondary memory'],'USB',['الذاكرة الرئيسية','Main memory'],'HDMI'],2,[3]],
+['أمثلة وحدات الإدخال هي ............','Examples of input units are ............',[['الشاشة والطابعة','Screen and Printer'],['لوحة المفاتيح والماسح الضوئي','Keyboard and Scanner'],['القرص الصلب و SSD','Hard Drive and SSD'],['السماعات والفأرة اللاسلكية','Speakers and Wireless Mouse']],1,[1]],
+['الجزء من الكمبيوتر الذي يقوم بالعمليات الحسابية والمنطقية هو ............','The part of a computer that performs calculations and logical operations is the ............',[['وحدة التحكم','Control unit'],['وحدة الذاكرة','Memory unit'],['وحدة الحساب','Arithmetic unit'],['أجهزة الإدخال','Input Devices']],2,[2,3]],
+['تُستخدم الذاكرة الثانوية في ............','Secondary memory is used for ............',[['تخزين البيانات مؤقتًا','storing data temporarily'],['تنفيذ التعليمات بسرعة','executing instructions quickly'],['التخزين طويل الأمد للبيانات والبرامج','long-term storage of data and programs'],['التحكم في تدفق البيانات','controlling data flow']],2,[3]],
+['وظيفة وحدة التحكم هي ............','The function of the Control Unit is ............',[['تنفيذ التعليمات وإصدار الأوامر للوحدات الأخرى.','executing instructions and issuing commands to the other units.'],['تخزين البيانات مؤقتًا.','storing data temporarily.'],['معالجة البيانات فقط.','processing data only.'],['إخراج المعلومات النهائية.','outputting the final information.']],0,[3]],
+['............ هو معيار اتصال يُستخدم في الشبكات المحلية السلكية.','............ is a communication standard used in wired LANs.',['HDMI','USB','Ethernet','SSD'],2,[5,6]],
+['أي مما يلي مثال على الأجهزة الطرفية؟','Which of the following is an example of peripheral devices?',[['الرسائل','Messages'],['نظام التشغيل','Operating System'],['الفأرة','Mouse'],['الشاشة','monitor']],[2,3],[1]],
+['............ هي الواجهة الأكثر استخدامًا للأجهزة الطرفية.','The ............ is the most widely used interface for peripheral devices.',['HDMI','Ethernet','USB','CPU'],2,[5,6]],
+['معيار الاتصال الذي ينقل الصوت والفيديو عبر كابل واحد هو:','The connection standard that transmits audio and video over a single cable is:',['USB','HDMI','Ethernet','VGA'],1,[6]],
+['............ تُخرج المعلومات خارج الكمبيوتر.','............ outputs information outside the computer.',[['وحدة الإدخال','Input unit'],['وحدة الإخراج','Output unit'],['وحدة الذاكرة','Memory unit'],['وحدة التحكم','Control unit']],1,[1]],
+['تعتمد العلاقة بين المكونات الخمسة للكمبيوتر على ............','The relationship between the five components of the computer depends on ............',[['تدفق البيانات وتدفق التحكم بين الوحدات.','The flow of data and the flow of control between the units.'],['سرعة القرص الصلب فقط.','Hard disk speed only.'],['حجم الشاشة ودقة العرض.','Screen size and display resolution.'],['نوع نظام التشغيل المستخدم.','The type of operating system used.']],0,[4]],
+['............ تتوسط في تبادل المعلومات بين الأجهزة.','............ mediates the exchange of information between devices.',['CPU',['الواجهة','Interface'],'HDMI','USB'],1,[5]],
+['القرص الصلب مثال على ............','A hard disk is an example of ............',[['جهاز إدخال','Input device'],['جهاز إخراج','Output device'],['الذاكرة الثانوية','Secondary memory'],['الذاكرة الرئيسية','Main memory']],2,[3]],
+['تُخزَّن البرامج والبيانات مؤقتًا في ............','Programs and data are stored temporarily in ............',[['الذاكرة الرئيسية.','Main memory.'],['الذاكرة الثانوية.','Secondary memory.'],['وحدة الحساب.','Arithmetic Unit.'],['وحدة الإدخال.','Input Unit.']],0,[3]]
+];
+EQ.forEach(q=>E(...q));
+
+/* Define-the-term cards (Arabic file, Q4 of the training) */
+const TM=[['الوحدة المسؤولة عن تنفيذ التعليمات وإصدار الأوامر.','The unit responsible for executing instructions and issuing commands.','وحدة التحكم','Control unit (CU)'],
+['الوحدة التي تقوم بالعمليات الحسابية والمنطقية.','The unit that performs arithmetic and logical operations.','وحدة الحساب والمنطق','Arithmetic logic unit (ALU)'],
+['وحدة تخزن البرامج والبيانات مؤقتًا.','A unit that temporarily stores programs and data.','الذاكرة الرئيسية (RAM)','Main memory (RAM)'],
+['وحدة تخزن البيانات والبرامج على المدى الطويل.','A unit that stores data and programs in the long term.','التخزين الثانوي','Secondary storage'],
+['جهاز يُدخل البيانات من مصادر خارجية.','A device that inputs data from external sources.','جهاز الإدخال','Input device'],
+['جهاز يُخرج المعلومات خارج الكمبيوتر.','A device that outputs information outside the computer.','جهاز الإخراج','Output device'],
+['وحدة التحكم ووحدة الحساب والمنطق معًا تُعرف باسم.','The control unit and the arithmetic logic unit together are known as.','المعالج / وحدة المعالجة المركزية','Processor / CPU'],
+['الأجهزة التي تُستخدم عن طريق توصيلها بالكمبيوتر.','Devices that are used by connecting them to the computer.','الأجهزة الطرفية','Peripheral devices'],
+['واجهة تُستخدم لتوصيل الفيديو والصوت والبيانات عبر كابل واحد.','An interface used to connect video, audio and data over one cable.','HDMI','HDMI']];
+
+/* Lesson content */
+const T=(r)=>`<table><tr><th>المكوّن • Component</th><th>الوظيفة • Role</th><th>مثال • Example</th></tr>${r.map(x=>`<tr><td>${x[0]}<small>${x[1]}</small></td><td>${x[2]}<small>${x[3]}</small></td><td>${x[4]}</td></tr>`).join('')}</table>`;
+const P=[
+{t:['الأجهزة والأجهزة الطرفية','Hardware & Peripheral Devices'],i:'🖥️',
+ar:`<p><b>الأجهزة (Hardware)</b> هي كل الأجزاء المادية الملموسة في الحاسوب، مثل: وحدة الكمبيوتر الرئيسية، الأجهزة الطرفية، والمكونات الداخلية.</p><p><b>الأجهزة الطرفية (Peripheral devices)</b> هي أجهزة نوصلها بالكمبيوتر لـ إدخال أو إخراج أو تخزين البيانات. أمثلة: لوحة المفاتيح ⌨️، الفأرة 🖱️، الشاشة 🖥️، الطابعة 🖨️، السماعات 🔊، الماسح الضوئي.</p><p>تنقسم عادةً إلى: ① أجهزة إدخال (لوحة المفاتيح والفأرة) ② أجهزة إخراج (الشاشة والطابعة) ③ أجهزة إدخال وإخراج معًا (مثل الشاشات اللمسية ووحدات التخزين).</p>`,
+en:`<p><b>Hardware</b> refers to devices — the physical parts you can touch — such as the main computer unit and the peripheral devices.</p><p><b>Peripheral devices</b> are devices connected to a computer to perform input/output tasks (and to store data). Examples: keyboard ⌨️, mouse 🖱️, display 🖥️, printer 🖨️, speakers 🔊, scanner.</p><p>They are usually divided into: ① input devices (keyboard, mouse) ② output devices (screen, printer) ③ input/output devices together (such as touch screens and storage units).</p>`},
+{t:['المكونات الخمسة الرئيسية','The Five Major Components'],i:'🧩',
+ar:`<p>يتكون الحاسوب من <b>خمسة مكونات رئيسية</b>:</p><p>① وحدة التحكم (Control Unit – CU)<br>② وحدة الحساب والمنطق (ALU)<br>③ وحدة التخزين (Storage): ذاكرة رئيسية + ذاكرة ثانوية<br>④ وحدة الإدخال (Input Unit)<br>⑤ وحدة الإخراج (Output Unit)</p><p>⭐ <b>ملاحظة مهمة:</b> وحدة التحكم + وحدة الحساب والمنطق معًا تُسمى <b>المعالج (Processor)</b> أو <b>وحدة المعالجة المركزية (CPU)</b>.</p>`,
+en:`<p>A computer consists of <b>five major components</b>:</p><p>① The control unit<br>② The arithmetic unit<br>③ The memory unit: Main + Secondary<br>④ The input unit<br>⑤ The output unit</p><p>⭐ <b>Important:</b> the control unit and arithmetic unit together are referred to as the <b>CPU</b> (central processing unit). Storage devices are divided into <b>Main memory</b> (temporarily stores programs and data) and <b>Secondary memory</b> (long-term storage).</p>`},
+{t:['وظائف المكونات الخمسة','Roles of the Five Components'],i:'🛠️',
+ar:'',en:'',x:T([['وحدة التحكم','Control unit','تنفذ التعليمات وتصدر الأوامر لكل الوظائف','Executes instructions and issues commands to each function','CPU (CU)'],['وحدة الحساب والمنطق','Arithmetic unit','إجراء العمليات الحسابية والمنطقية','Performs calculations','CPU (ALU)'],['الذاكرة الرئيسية','Main memory','تخزين البرامج والبيانات مؤقتًا أثناء التشغيل','Temporarily stores programs and data','RAM'],['التخزين الثانوي','Secondary memory','تخزين البرامج والبيانات لفترات طويلة','Long-term storage of programs and data','قرص صلب، SSD، ذاكرة USB<small>Hard disk, SSD, USB</small>'],['جهاز الإدخال','Input device','إدخال البيانات من المصادر الخارجية','Inputs information from external sources','لوحة المفاتيح، الفأرة، الماسح الضوئي<small>Keyboard, mouse, scanner</small>'],['جهاز الإخراج','Output device','إخراج المعلومات خارج الكمبيوتر','Outputs information outside of the computer','شاشة، طابعة<small>Display, printer</small>']])},
+{t:['علاقة المكونات ببعضها','Relationship Between Components'],i:'🔄',
+ar:`<p>العلاقة بين المكونات تعتمد على <b>تدفق البيانات</b> و<b>تدفق التحكم</b>. الخط المتصل ⟶ هو تدفق التحكم، والخط المتقطع ┈▶ هو تدفق البيانات.</p><p>🎛️ <b>وحدة التحكم تدير تدفق التحكم</b> وتوجه جميع الأجهزة. تدخل البيانات من جهاز الإدخال إلى الذاكرة الرئيسية، ثم تتبادل مع وحدة الحساب، وتُحفظ في الذاكرة الثانوية أو تخرج إلى جهاز الإخراج.</p>`,
+en:`<p>The relationship between the five components depends on the <b>flow of data</b> and the <b>flow of control</b>. Solid line = flow of control; dashed line = flow of data.</p><p>🎛️ The <b>control unit manages the flow of control</b>. Data goes from the input device to the main memory, is exchanged with the arithmetic unit, then is saved in secondary memory or sent to the output device.</p>`,
+x:dg({cu:'وحدة التحكم CU',alu:'وحدة الحساب ALU',mm:'الذاكرة الرئيسية',in:'جهاز إدخال',out:'جهاز إخراج',sec:'الذاكرة الثانوية'})+`<div class="chips"><span>Control unit</span><span>Arithmetic unit</span><span>Main memory</span><span>Secondary memory</span><span>Input device</span><span>Output device</span></div>`},
+{t:['الواجهة','Interface'],i:'🔌',
+ar:`<p><b>الواجهة (Interface)</b> هي مكوّن <b>يتوسط عملية تبادل المعلومات</b> بين الأجهزة المختلفة.</p><p>🔧 وظيفتها: تُستخدم لتوصيل الكمبيوتر الرئيسي بالأجهزة الطرفية، وتسمح بنقل البيانات والإشارات بين الأجهزة المتصلة.</p><p>مثال: الكمبيوتر ↔ منفذ الواجهة ↔ الشاشة.</p>`,
+en:`<p>An <b>interface</b> is a component that <b>mediates the exchange of information</b>.</p><p>🔧 It is used for connecting the main computer and peripheral devices, and it allows data and signals to be transferred between the connected devices.</p><p>Example: computer ↔ interface port ↔ monitor.</p>`},
+{t:['أنواع الواجهات الشائعة','Types of Common Interfaces'],i:'🔗',
+ar:'',en:'',x:`<table><tr><th>الواجهة • Interface</th><th>الوصف • Description</th><th>الأجهزة المتوافقة • Compatible devices</th></tr>
+<tr><td><b>USB</b></td><td>أكثر الواجهات استخدامًا لتوصيل الأجهزة الطرفية؛ سهلة التوصيل والاستخدام.<small>The most widely used interface for peripheral devices.</small></td><td>الطابعات، لوحات المفاتيح، الفأرة، الأقراص الصلبة الخارجية<small>Printers, keyboards, external hard drives</small></td></tr>
+<tr><td><b>HDMI</b></td><td>معيار اتصال ينقل الفيديو والصوت والبيانات عبر كابل واحد.<small>Transmits video, audio, and other data through a single cable.</small></td><td>التلفزيون الرقمي، الشاشات، أجهزة العرض، معدات الصوت<small>Digital TVs, projectors, audio equipment</small></td></tr>
+<tr><td><b>Ethernet</b></td><td>معيار اتصال يُستخدم في الشبكات المحلية السلكية (LAN) في المنازل والمكاتب.<small>Used in wired LANs at home and the office.</small></td><td>المحاور (Hubs)، أجهزة التوجيه (Routers)، المحولات (Switches)<small>Hubs, routers, switches</small></td></tr></table>
+<p><b>📝 أهم الكلمات • Key terms</b></p><div class="chips">${[['Peripheral devices','الأجهزة الطرفية'],['Control unit','وحدة التحكم'],['Arithmetic unit','وحدة الحساب'],['Memory unit','وحدة الذاكرة'],['Input unit','وحدة الإدخال'],['Output unit','وحدة الإخراج'],['Instructions','التعليمات'],['Commands','الأوامر'],['Calculations','العمليات الحسابية'],['CPU','وحدة المعالجة المركزية'],['Mediate','يتوسط'],['Main memory','الذاكرة الرئيسية']].map(k=>`<span>${k[0]} = ${k[1]}</span>`).join('')}</div>`}
+];
+
+/* component pictures (drawn as SVG) */
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const G=x=>`<svg viewBox="0 0 100 80"><g stroke="#12313f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${x}</g></svg>`;
+const IC={
+cpu:[G(`<rect x="28" y="18" width="44" height="44" rx="4" fill="#7bd88f"/><rect x="38" y="28" width="24" height="24" fill="#2f6fed"/>${rep(4,i=>`<path d="M${34+i*10},18V9M${34+i*10},62V71M28,${24+i*10}H19M72,${24+i*10}H81"/>`)}<text x="50" y="45" font-size="10" fill="#fff" stroke="none" text-anchor="middle" font-weight="700">CPU</text>`),'المعالج (وحدة التحكم + وحدة الحساب)','Processor (CU + ALU)'],
+ram:[G(`<rect x="6" y="20" width="88" height="34" rx="3" fill="#3dbb7a"/>${rep(4,i=>`<rect x="${12+i*20}" y="26" width="15" height="14" fill="#12313f"/>`)}${rep(10,i=>`<rect x="${10+i*8.5}" y="54" width="5" height="8" fill="#ffd36b"/>`)}`),'الذاكرة الرئيسية (RAM)','Main memory (RAM)'],
+hdd:[G(`<rect x="12" y="8" width="76" height="64" rx="6" fill="#c3ccd5"/><circle cx="46" cy="38" r="22" fill="#eef3f7"/><circle cx="46" cy="38" r="5" fill="#12313f"/><path d="M80,16L52,36" stroke-width="4"/>`),'القرص الصلب','Hard disk'],
+ssd:[G(`<rect x="10" y="14" width="80" height="52" rx="5" fill="#2f6fed"/><rect x="18" y="22" width="18" height="14" fill="#12313f"/><rect x="42" y="22" width="18" height="14" fill="#12313f"/><text x="50" y="56" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight="700">SSD</text>`),'قرص SSD','SSD'],
+flash:[G(`<rect x="34" y="20" width="56" height="40" rx="7" fill="#ff6b57"/><rect x="8" y="30" width="28" height="20" fill="#cfd8e0"/><rect x="13" y="35" width="5" height="4" fill="#12313f"/><rect x="24" y="35" width="5" height="4" fill="#12313f"/>`),'ذاكرة USB','USB memory'],
+keyboard:[G(`<rect x="6" y="20" width="88" height="42" rx="5" fill="#e6edf3"/>${rep(3,r=>rep(8,c=>`<rect x="${11+c*10}" y="${25+r*9}" width="7" height="6" fill="#fff"/>`))}<rect x="26" y="52" width="48" height="6" fill="#fff"/>`),'لوحة المفاتيح (إدخال)','Keyboard (input)'],
+mouse:[G(`<path d="M50,10C70,10 76,28 76,46C76,64 66,72 50,72C34,72 24,64 24,46C24,28 30,10 50,10Z" fill="#ffd36b"/><path d="M50,10V36M24,36H76"/>`),'الفأرة (إدخال)','Mouse (input)'],
+scanner:[G(`<path d="M8,36H92V60H8Z" fill="#cfd8e0"/><path d="M14,36L24,16H84L92,36Z" fill="#9fb4c6"/><path d="M16,48H84" stroke="#2f6fed" stroke-width="3"/>`),'الماسح الضوئي (إدخال)','Scanner (input)'],
+monitor:[G(`<rect x="8" y="6" width="84" height="52" rx="4" fill="#1b3b5a"/><rect x="14" y="12" width="72" height="40" fill="#6cc8ff"/><path d="M40,58L35,72H65L60,58" fill="#9fb4c6"/>`),'الشاشة (إخراج)','Monitor (output)'],
+printer:[G(`<rect x="26" y="6" width="48" height="22" fill="#fff"/><rect x="8" y="26" width="84" height="30" rx="6" fill="#9fb4c6"/><rect x="24" y="48" width="52" height="24" fill="#fff"/><path d="M32,56H68M32,63H68"/>`),'الطابعة (إخراج)','Printer (output)'],
+speaker:[G(`<rect x="28" y="6" width="44" height="68" rx="6" fill="#5a6b7b"/><circle cx="50" cy="22" r="7" fill="#12313f"/><circle cx="50" cy="50" r="16" fill="#12313f"/><circle cx="50" cy="50" r="6" fill="#9fb4c6"/>`),'السماعات (إخراج)','Speakers (output)'],
+usb:[G(`<rect x="8" y="28" width="34" height="24" fill="#cfd8e0"/><rect x="14" y="34" width="22" height="12" fill="#12313f"/><rect x="42" y="22" width="26" height="36" rx="5" fill="#12313f"/><path d="M68,40H94"/>`),'USB — الأكثر استخدامًا','USB — most widely used'],
+hdmi:[G(`<path d="M12,22H72V40L64,52H20L12,40Z" fill="#cfd8e0"/><path d="M20,28H64V38L58,46H26L20,38Z" fill="#12313f"/><path d="M72,36H94"/>`),'HDMI — فيديو وصوت','HDMI — video & audio'],
+ethernet:[G(`<rect x="24" y="10" width="52" height="42" rx="4" fill="#d5e4f2"/><rect x="40" y="4" width="20" height="8" fill="#d5e4f2"/>${rep(8,i=>`<path d="M${31+i*5.5},44V30" stroke="#d99a00"/>`)}<rect x="38" y="52" width="24" height="22" fill="#2f6fed"/>`),'Ethernet — الشبكات السلكية','Ethernet — wired LAN']};
+const gal=k=>`<div class="gal">${k.map(n=>`<div class="fg">${IC[n][0]}<b>${IC[n][1]}</b><small>${IC[n][2]}</small></div>`).join('')}</div>`;
+P[0].x=gal(['keyboard','mouse','monitor','printer','speaker','scanner']);P[1].x=gal(['cpu','ram','hdd','ssd','flash','keyboard','monitor']);P[2].x+=gal(['cpu','ram','hdd','keyboard','scanner','printer']);P[4].x=gal(['cpu','usb','monitor']);P[5].x=gal(['usb','hdmi','ethernet'])+P[5].x;
+$('lesson').innerHTML=P.map((p,k)=>`<section class="card" id="p${k+1}"><h3><span>${p.i} ${k+1}. ${p.t[0]}</span><span>${p.t[1]}</span></h3><div class="bd">${p.ar?`<div class="ar">${p.ar}</div><div class="en">${p.en}</div>`:''}${p.x||''}<button class="btn" onclick="startPart(${k+1})">🎯 ابدأ ١٠ أسئلة على هذا الجزء<small>Start 10 questions on this part (English + Arabic)</small></button></div></section>`).join('');
+const startPart=k=>run(ALL.filter(q=>q.p.includes(k)).slice(0,10),`الجزء ${k}: ${P[k-1].t[0]} • ${P[k-1].t[1]}`);
+
+/* sounds + effects */
+let AC;const tone=(f,t,d,ty='sine',v=.18)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}};
+const good=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.3)),bad=()=>{tone(220,0,.3,'sawtooth',.14);tone(150,.22,.45,'sawtooth',.14)};
+const conf=(em)=>{for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cf';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}};
+
+/* quiz engine */
+let S;
+function run(l,t,ex){S={l,i:0,s:0,t,ex,w:0,sel:[],d:0};$('qt').textContent=t;$('qz').hidden=false;document.body.style.overflow='hidden';$('qz').scrollTop=0;show()}
+function closeQ(){$('qz').hidden=true;document.body.style.overflow=''}
+function show(){const q=S.l[S.i];S.sel=[];S.d=0;
+$('pb').style.width=(S.i/S.l.length*100)+'%';$('pc').textContent=`${S.i+1} / ${S.l.length}`;
+$('qb').innerHTML=`<div class="qc" id="qcard">${q.h||''}<div class="qa">${S.i+1}) ${q.a}</div><div class="qe" dir="ltr">${q.e}</div>${q.mu?'<div class="hint">اختر كل الإجابات الصحيحة • Select all correct answers</div>':''}<div class="opts">${q.o.map((o,k)=>`<button class="opt" id="o${k}" onclick="pick(${k})"><span class="lt">${L[k]} / ${Lt[k]}</span><span class="oa">${o[0]}</span>${o[0]!=o[1]?`<span class="oe" dir="ltr">${o[1]}</span>`:''}</button>`).join('')}</div>${q.mu?'<button class="go" id="ck" onclick="judge()">تأكيد الإجابة • Check answer</button>':''}<div id="fb"></div></div>`;
+$('qz').scrollTop=0}
+function pick(k){if(S.d)return;const q=S.l[S.i];if(q.mu){const x=S.sel.indexOf(k);x<0?S.sel.push(k):S.sel.splice(x,1);$('o'+k).classList.toggle('sel')}else{S.sel=[k];judge()}}
+function judge(){if(S.d)return;const q=S.l[S.i],cs=[].concat(q.c);if(!S.sel.length)return;S.d=1;
+const ok=q.mu?(cs.length==S.sel.length&&cs.every(c=>S.sel.includes(c))):cs.includes(S.sel[0]);
+q.o.forEach((_,k)=>{const b=$('o'+k);b.classList.remove('sel');if(cs.includes(k))b.classList.add('ok');else if(S.sel.includes(k))b.classList.add('no')});
+const c=$('qcard'),f=$('fb');if($('ck'))$('ck').remove();
+if(ok){S.s++;good();conf(['🎉','⭐','✨','🎊','😊']);c.classList.add('flashg');f.className='g';f.innerHTML='<span class="big">😊</span>أحسنت! إجابة صحيحة ✅<br><span dir="ltr">Great job! Correct answer ✅</span>'}
+else{S.w++;bad();c.classList.add('shake');f.className='r';f.innerHTML='<span class="big">😢</span>إجابة خاطئة ❌ — الصحيح باللون الأخضر<br><span dir="ltr">Wrong ❌ — the correct answer is in green</span>'}
+f.insertAdjacentHTML('afterend',`<button class="go" style="background:var(--blue)" onclick="nxt()">${S.i+1<S.l.length?'السؤال التالي • Next ▶':'عرض النتيجة • Show result 🏆'}</button>`)}
+function nxt(){S.i++;S.i<S.l.length?show():fin()}
+function fin(){const n=S.l.length,pc=Math.round(S.s/n*100),nm=$('nm').value.trim();$('pb').style.width='100%';
+const em=pc>=90?'🏆':pc>=70?'😄':pc>=50?'🙂':'💪';if(pc>=50){good();conf(['🎉','⭐','🏆','🎊'])}else bad();
+const msg=`*منصة محترف – Mohtarf*\nالدرس: بنية الكمبيوتر (الوحدة 7 – الدرس 1) – أولى ثانوي\nالاسم / Name: ${nm||'—'}\nالاختبار / Test: ${S.t}\nالنتيجة / Score: ${S.s} / ${n} (${pc}%)\nالصحيح / Correct: ${S.s} | الخطأ / Wrong: ${S.w}`;
+window._m=msg;
+$('qb').innerHTML=`<div class="qc res"><span class="big" style="font-size:90px">${em}</span><h2>${nm?nm+' – ':''}النتيجة • Result</h2><div class="sc">${S.s} / ${n}</div><p>${pc}% — ✅ ${S.s} &nbsp; ❌ ${S.w}</p>${S.ex?`<button class="go" style="background:var(--ok)" onclick="sendWA()">📲 إرسال النتيجة إلى واتساب<br><small dir="ltr">Send result to WhatsApp</small></button>`:''}<button class="go" onclick="run(S.l,S.t,S.ex)">🔁 أعد المحاولة • Try again</button><button class="go" style="background:var(--coral)" onclick="closeQ()">⬅ العودة للدرس • Back to lesson</button></div>`;
+if(S.ex)setTimeout(sendWA,1800)}
+const sendWA=()=>window.open('https://wa.me/201099920517?text='+encodeURIComponent(window._m),'_blank');
+function exam(){const n=$('nm');if(!n.value.trim()){n.classList.add('bad');n.scrollIntoView({block:'center'});n.focus();setTimeout(()=>n.classList.remove('bad'),600);n.placeholder='⚠️ اكتب اسمك أولاً • Enter your name first';return}
+run(ALL.slice(),'الاختبار الشامل • Final Exam',1)}
+function terms(){$('qt').textContent='اذكر المصطلح العلمي • Name the term';$('pc').textContent='9';$('pb').style.width='100%';
+$('qb').innerHTML=`<div class="qc">${TM.map((t,i)=>`<div class="fc"><div class="qa">${i+1}) ${t[0]}</div><div class="qe">${t[1]}</div><button onclick="this.nextElementSibling.style.display='block';good()">اكشف الإجابة • Show answer</button><div class="ans">✅ ${t[2]} — <span dir="ltr">${t[3]}</span></div></div>`).join('')}</div>`;$('qz').hidden=false;document.body.style.overflow='hidden';$('qz').scrollTop=0}
+</script>
+</body>
+</html>
